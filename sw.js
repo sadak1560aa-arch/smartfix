@@ -1,4 +1,4 @@
-const CACHE = 'smartfix-v6';
+const CACHE = 'smartfix-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,6 @@ self.addEventListener('activate', e=>{
 self.addEventListener('fetch', e=>{
   if(e.request.method!=='GET') return;
   const u=e.request.url;
-  if(u.includes('supabase.co')) return;
   if(u.includes('script.google.com')) return;
   if(/\.(apk|exe)$/i.test(u)) return;
   e.respondWith(

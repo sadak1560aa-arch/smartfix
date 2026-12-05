@@ -13,7 +13,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Smart Fix">
 <title>Smart Fix | صيانة الهواتف</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#1e3a8a;--navy2:#1e40af;--blue:#2563eb;--gold:#e6b84a;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--green:#10b981;--red:#ef4444;--amber:#f59e0b}
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -95,6 +94,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 .modal-card .buttons{display:flex;gap:8px;margin-top:14px}
 .modal-card .buttons button{flex:1}
 .warn-box{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.7;margin:10px 0}
+.welcome-logo{width:64px;height:64px;border-radius:20px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+.welcome-actions{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.welcome-actions button{width:100%}
 
 .sticky-add-box {
   position: sticky;
@@ -146,25 +148,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   })();
 </script>
 
-<div id="setupWizard" class="modal-bg hidden">
+<div id="welcomeScreen" class="modal-bg hidden">
   <div class="modal-card">
-    <h2>👋 مرحباً بك في Smart Fix</h2>
-    <p>خطوة واحدة قبل البدء: أدخل بيانات Supabase (مجاني). هذا يفعّل المزامنة السحابية بين أجهزة محلك.</p>
+    <div class="welcome-logo">🔧</div>
+    <h2 style="text-align:center">مرحباً بك في Smart Fix</h2>
+    <p style="text-align:center">نظام إدارة ورشة الصيانة والمحاسبة. عربي كامل، يشتغل بلا إنترنت، وبياناتك محفوظة على جهازك.</p>
     <div class="step">
-      <b>كيف أحصل على البيانات؟</b><br>
-      ١. افتح supabase.com → أنشئ مشروع جديد (مجاني)<br>
-      ٢. افتح SQL Editor → شغّل ملف <b>supabase-setup.sql</b> المرفق<br>
-      ٣. Settings → API → انسخ <b>Project URL</b> و <b>anon key</b>
+      <b>ما تحتاج أي كلمة سر</b><br>
+      ابدأ التجربة المجانية ١٤ يوم مباشرة. بعدها إذا أعجبتك، أرسل رقم جهازك للبائع واستلم مفتاح تفعيل دائم يخص جهازك.
     </div>
-    <label for="setupUrl">Supabase Project URL</label>
-   <input id="setupUrl" value="https://qnhbocyqtmsxicphmcy.supabase.co" placeholder="https://xxxxx.supabase.co" autocomplete="off">
-    <label for="setupKey">anon public key</label>
-<input id="setupKey" value="sb_publishable_fipf1hnQ4aN5FEJY00b4Gg_sw7VJLkh" placeholder="eyJhbGciOiJIUzI1Ni..." autocomplete="off">
-   <div class="warn-box">⚠️ المفتاح مخزّن على جهازك فقط (localStorage). لا يحتوي على صلاحيات admin — آمن.</div>
-    <div class="buttons">
-      <button class="primary" id="setupSaveBtn">حفظ وبدء التجربة</button>
+    <div class="welcome-actions">
+      <button class="primary" id="welcomeStartBtn">ابدأ التجربة المجانية (14 يوم)</button>
+      <button class="secondary" id="welcomeActivateBtn">عندي مفتاح تفعيل</button>
     </div>
-    <p style="text-align:center;margin-top:10px;font-size:11px">تجاوز؟ استخدم <a href="#" id="setupSkipBtn">الوضع المحلي فقط</a> (بدون مزامنة)</p>
+    <p style="text-align:center;margin-top:10px;font-size:11px">لا توجد كلمة سر عند الدخول · التفعيل اختياري بعد انتهاء التجربة</p>
   </div>
 </div>
 
@@ -467,15 +464,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
     </div>
     <div id="syncStatus" class="result hidden"></div>
   </div>
-
-  <div class="panel" style="margin-top:12px">
-    <h3 style="margin:0 0 6px;font-size:15px">☁️ المزامنة السحابية (Supabase)</h3>
-    <p class="muted" style="margin:0 0 10px">تزامن فوري بين أكثر من جهاز + حساب دخول. تحتاج مشروع Supabase مجاني (خطوات الإعداد تظهر عند الضغط على الزر).</p>
-    <div class="actions">
-      <button class="secondary" id="openCloudSetupBtn">فتح إعدادات Supabase</button>
-    </div>
-    <p class="muted" style="margin:8px 0 0;font-size:11.5px">إن كنت تستخدم جهازاً واحداً فقط، اتركه فارغاً — المزامنة غير ضرورية.</p>
-  </div>
  </section>
 
  <section id="backup" class="section">
@@ -532,7 +520,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
    <p class="muted" style="margin:8px 0 0">رقم الجهاز: <b id="licenseDeviceId" style="font-family:Consolas,monospace;direction:ltr;display:inline-block;color:var(--navy)">—</b></p>
    <div class="actions">
       <button class="secondary" id="licenseWaBtn2">💬 طلب التفعيل على واتساب</button>
-     <button class="secondary" id="resetConfigBtn">🔄 تغيير إعدادات Supabase</button>
      <button class="danger" id="clearLicenseBtn" style="display:none">إزالة الترخيص (للتجربة)</button>
    </div>
   </div>
@@ -549,9 +536,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <script>
 'use strict';
 
-const CFG_URL_KEY = 'smartfix_sb_url';
-const CFG_KEY_KEY = 'smartfix_sb_key';
 const CFG_MODE_KEY = 'smartfix_mode';
+const CFG_WELCOME_KEY = 'smartfix_welcome_seen';
 const CFG_TRIAL_KEY = 'smartfix_trial';
 const CFG_LICENSE_KEY = 'smartfix_license';
 const CFG_VERSION_KEY = 'smartfix_version';
@@ -570,14 +556,11 @@ function nativeSet(k, v){
 
 function getConfig(){
   return {
-    url: localStorage.getItem(CFG_URL_KEY) || '',
-    key: localStorage.getItem(CFG_KEY_KEY) || '',
-    mode: localStorage.getItem(CFG_MODE_KEY) || '',
     trial: parseInt(localStorage.getItem(CFG_TRIAL_KEY) || '0') || 0,
     license: localStorage.getItem(CFG_LICENSE_KEY) || nativeGet('license') || ''
   };
 }
-function isConfigured(){ const c = getConfig(); return c.mode === 'local' || (c.url && c.key); }
+function isConfigured(){ return true; }
 /* المفتاح المخزّن لازم يطابق هذا الجهاز — وإلا يُعدّ غير مفعّل */
 function isLicensed(){
   const l = getConfig().license;
@@ -2275,46 +2258,23 @@ function openLicenseGate(){
   showLicenseGate();
 }
 
-function showSetupWizard(){document.getElementById('setupWizard').classList.remove('hidden');}
-function hideSetupWizard(){document.getElementById('setupWizard').classList.add('hidden');}
+function showWelcomeScreen(){document.getElementById('welcomeScreen').classList.remove('hidden');}
+function hideWelcomeScreen(){document.getElementById('welcomeScreen').classList.add('hidden');}
 function showLicenseGate(){document.getElementById('licenseGate').classList.remove('hidden');}
 function hideLicenseGate(){document.getElementById('licenseGate').classList.add('hidden');}
 
-function saveSetup(){
-  const url = document.getElementById('setupUrl').value.trim();
-  const key = document.getElementById('setupKey').value.trim();
-  if (!url.startsWith('https://') || !url.includes('.supabase.co')){
-    alert('رابط Supabase غير صحيح.\nمثال: https://xxxxx.supabase.co');
-    return;
-  }
-  const keyOk = key && key.length >= 20 && (key.startsWith('eyJ') || key.startsWith('sb_publishable_'));
-  if (!keyOk){
-    alert('المفتاح غير صحيح.\nابحث في Supabase عن المفتاح الذي يبدأ بـ eyJ أو sb_publishable_');
-    return;
-  }
-  localStorage.setItem(CFG_URL_KEY, url);
-  localStorage.setItem(CFG_KEY_KEY, key);
-  localStorage.setItem(CFG_MODE_KEY, 'cloud');
-  startTrialIfNeeded();
-  alert('✅ تم الحفظ! سيتم إعادة تحميل التطبيق.');
-  location.reload();
-}
-
-function openCloudSetup(){
-  const u = localStorage.getItem(CFG_URL_KEY);
-  const k = localStorage.getItem(CFG_KEY_KEY);
-  const ue = document.getElementById('setupUrl');
-  const ke = document.getElementById('setupKey');
-  if (u && ue) ue.value = u;
-  if (k && ke) ke.value = k;
-  showSetupWizard();
-}
-
-function skipSetup(){
-  if (!confirm('الوضع المحلي: البيانات على هذا الجهاز فقط، بدون مزامنة سحابية.\n\nهل تريد المتابعة؟')) return;
+function startWelcome(){
+  localStorage.setItem(CFG_WELCOME_KEY, '1');
   localStorage.setItem(CFG_MODE_KEY, 'local');
   startTrialIfNeeded();
-  location.reload();
+  hideWelcomeScreen();
+  finishInit();
+}
+function activateFromWelcome(){
+  localStorage.setItem(CFG_WELCOME_KEY, '1');
+  localStorage.setItem(CFG_MODE_KEY, 'local');
+  hideWelcomeScreen();
+  openLicenseGate();
 }
 
 function activateLicense(){
@@ -2335,19 +2295,31 @@ function activateLicense(){
   setTimeout(()=>location.reload(), 700);
 }
 
-function resetConfig(){
-  if (!confirm('سيتم حذف إعدادات Supabase. ستحتاج إدخالها مرة أخرى.')) return;
-  localStorage.removeItem(CFG_URL_KEY);
-  localStorage.removeItem(CFG_KEY_KEY);
-  localStorage.removeItem(CFG_MODE_KEY);
-  location.reload();
-}
-
 function clearLicense(){
   if (!confirm('سيتم إزالة الترخيص (للتجربة فقط). متابعة؟')) return;
   localStorage.removeItem(CFG_LICENSE_KEY);
   nativeSet('license', '');
   updateLicenseStatus();
+}
+
+function finishInit(){
+  render();
+  updateStorageInfo();
+  updatePinStatus();
+  updateNotifStatus();
+  updateNet();
+  loadShopInfoToForm();
+  setupPWA();
+  checkLock();
+  updateLicenseStatus();
+  renderTrialBanner();
+  renderSaleDropdown();
+  renderSalesStats();
+  renderCreditSaleDropdown();
+
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    navigator.serviceWorker.register('sw.js').catch(e=>console.warn('[SW] register failed:', e));
+  }
 }
 
 function init(){
@@ -2448,8 +2420,6 @@ function init(){
   document.getElementById('partsCsvBtn').addEventListener('click',exportPartsCSV);
 
   document.getElementById('saveSyncBtn').addEventListener('click',saveSyncSettings);
-  const _ocsBtn = document.getElementById('openCloudSetupBtn');
-  if (_ocsBtn) _ocsBtn.addEventListener('click', openCloudSetup);
   document.getElementById('pushSyncBtn').addEventListener('click',pushToSheets);
   document.getElementById('pullSyncBtn').addEventListener('click',pullFromSheets);
   document.getElementById('clearSyncBtn').addEventListener('click',clearSyncSettings);
@@ -2488,8 +2458,8 @@ function init(){
 
   document.getElementById('installBtn').addEventListener('click',installClick);
 
-  document.getElementById('setupSaveBtn').addEventListener('click',saveSetup);
-  document.getElementById('setupSkipBtn').addEventListener('click',e=>{e.preventDefault();skipSetup();});
+  document.getElementById('welcomeStartBtn').addEventListener('click',startWelcome);
+  document.getElementById('welcomeActivateBtn').addEventListener('click',activateFromWelcome);
 
   document.getElementById('licenseActivateBtn').addEventListener('click',activateLicense);
   document.getElementById('licenseKey').addEventListener('keydown',e=>{if(e.key==='Enter')activateLicense();});
@@ -2519,18 +2489,20 @@ function init(){
     if (trialRemainingDays() <= 0) openLicenseGate();
   });
 
-  document.getElementById('resetConfigBtn').addEventListener('click',resetConfig);
   document.getElementById('clearLicenseBtn').addEventListener('click',clearLicense);
 
   window.addEventListener('online',()=>{updateNet();});
   window.addEventListener('offline',()=>{updateNet();});
 
-  startTrialIfNeeded();
-  if (!isConfigured()){
-    showSetupWizard();
+  const firstRun = !localStorage.getItem(CFG_WELCOME_KEY) && !getConfig().trial && !getConfig().license && !localStorage.getItem(KEY);
+  if (firstRun){
+    showWelcomeScreen();
     renderTrialBanner();
     return;
   }
+
+  localStorage.setItem(CFG_WELCOME_KEY, '1');
+  startTrialIfNeeded();
 
   if (!isLicensed() && trialRemainingDays() <= 0){
     openLicenseGate();
@@ -2538,381 +2510,12 @@ function init(){
     return;
   }
 
-  render();
-  updateStorageInfo();
-  updatePinStatus();
-  updateNotifStatus();
-  updateNet();
-  loadShopInfoToForm();
-  setupPWA();
-  checkLock();
-  updateLicenseStatus();
-  renderTrialBanner();
-  renderSaleDropdown();
-  renderSalesStats();
-  renderCreditSaleDropdown();
-
-  if('serviceWorker' in navigator && location.protocol==='https:'){
-    navigator.serviceWorker.register('sw.js').catch(e=>console.warn('[SW] register failed:', e));
-  }
+  finishInit();
 }
 
 document.addEventListener('DOMContentLoaded',init);
 </script>
 
-<script>
-(function(){
-'use strict';
-
-const $ = id => document.getElementById(id);
-const CFG_URL_KEY = 'smartfix_sb_url';
-const CFG_KEY_KEY = 'smartfix_sb_key';
-const CFG_MODE_KEY = 'smartfix_mode';
-
-function tryStart(){
-  const mode = localStorage.getItem(CFG_MODE_KEY);
-  const url = localStorage.getItem(CFG_URL_KEY);
-  const key = localStorage.getItem(CFG_KEY_KEY);
-
-  if (mode !== 'cloud' || !url || !key){
-    console.log('[Cloud] غير مفعل (محلي فقط)');
-    return;
-  }
-  if (typeof supabase === 'undefined'){
-    console.error('[Cloud] مكتبة Supabase غير محملة.');
-    return;
-  }
-
-  const sb = supabase.createClient(url, key);
-  let cloudUser = null;
-  let cloudReady = false;
-  let syncing = false;
-  let syncTimer = null;
-  let cloudChannel = null;
-
-  const lsSave = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(_) {} };
-
-  function injectUI(){
-    if ($('cloudSyncPanel')) return;
-    const panel = document.createElement('div');
-    panel.className = 'panel';
-    panel.id = 'cloudSyncPanel';
-    panel.style.marginTop = '12px';
-    panel.innerHTML = `
-      <h3 style="margin:0 0 6px;font-size:15px">☁️ المزامنة السحابية (Supabase)</h3>
-      <p class="muted" id="cloudStatus">جارٍ الفحص...</p>
-      <div id="cloudLoginBox" class="hidden">
-        <label for="cloudEmail">البريد الإلكتروني</label>
-        <input id="cloudEmail" type="email" placeholder="you@example.com" autocomplete="username">
-        <label for="cloudPassword">كلمة السر</label>
-        <input id="cloudPassword" type="password" autocomplete="current-password">
-        <div class="actions"><button class="primary" id="cloudLoginBtn">دخول</button></div>
-        <p id="cloudErr" class="hidden" style="color:var(--red);font-size:12px;margin-top:6px"></p>
-      </div>
-      <div id="cloudUserBox" class="hidden">
-        <p class="muted" style="margin:0 0 8px">متصل: <b id="cloudUserName"></b> <span id="cloudRole" class="tag"></span></p>
-        <div class="actions">
-          <button class="primary" id="cloudSyncBtn">🔄 مزامنة الآن</button>
-          <button class="secondary" id="cloudLogoutBtn">تسجيل خروج</button>
-        </div>
-      </div>
-    `;
-    const settings = $('backup');
-    const licensePanel = $('resetConfigBtn')?.closest('.panel');
-    if (settings && licensePanel) settings.insertBefore(panel, licensePanel);
-    else if (settings) settings.appendChild(panel);
-  }
-
-  function setStatus(t, c){ const el = $('cloudStatus'); if (el){ el.textContent = t; el.style.color = c || ''; } }
-  function showErr(msg){ const el = $('cloudErr'); if (el){ el.textContent = msg; el.classList.remove('hidden'); } }
-
-  function updateUI(){
-    if (!cloudReady || !cloudUser){
-      $('cloudLoginBox')?.classList.remove('hidden');
-      $('cloudUserBox')?.classList.add('hidden');
-      setStatus('⚪ غير متصل — سجّل دخول للمزامنة');
-      return;
-    }
-    $('cloudLoginBox')?.classList.add('hidden');
-    $('cloudUserBox')?.classList.remove('hidden');
-    if ($('cloudUserName')) $('cloudUserName').textContent = cloudUser.email || cloudUser.id.slice(0,8);
-    setStatus('✅ متصل بالسحابة', 'var(--green)');
-    sb.from('profiles').select('role,name').eq('id', cloudUser.id).single().then(({data})=>{
-      if (data && $('cloudUserName')){
-        $('cloudUserName').textContent = data.name || cloudUser.email;
-        const roleEl = $('cloudRole');
-        if (roleEl){
-          roleEl.textContent = data.role === 'owner' ? 'مالك' : 'فني';
-          roleEl.className = 'tag ' + (data.role === 'owner' ? 'warn' : 'ok');
-        }
-      }
-    });
-  }
-
-  async function login(){
-    showErr('');
-    const email = $('cloudEmail').value.trim();
-    const password = $('cloudPassword').value;
-    if (!email || !password){ showErr('أدخل البريد وكلمة السر.'); return; }
-    $('cloudLoginBtn').disabled = true;
-    try {
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error){ showErr(error.message); return; }
-      cloudUser = data.user; cloudReady = true; updateUI();
-      await cloudPull(); cloudSubscribe(); await cloudSync();
-    } catch(e){ showErr(e.message || 'فشل تسجيل الدخول'); }
-    finally { $('cloudLoginBtn').disabled = false; }
-  }
-
-  async function logout(){
-    await sb.auth.signOut();
-    cloudUser = null; cloudReady = false;
-    if (cloudChannel){ try { sb.removeChannel(cloudChannel); } catch(_){} cloudChannel = null; }
-    updateUI();
-  }
-
-  function scheduleCloudSync(){
-    if (!cloudReady) return;
-    clearTimeout(syncTimer);
-    syncTimer = setTimeout(cloudSync, 2000);
-  }
-
-  async function cloudSync(){
-    if (!cloudReady || syncing) return;
-    syncing = true;
-    setStatus('⏳ جارٍ الرفع...');
-    try {
-      if (db.jobs.length){
-        const rows = db.jobs.map(j => ({ id: j.id, user_id: cloudUser.id, data: j, updated_at: new Date(j.updated_at || Date.now()).toISOString() }));
-        const { error } = await sb.from('jobs').upsert(rows);
-        if (error) throw error;
-      }
-      const { data: rj } = await sb.from('jobs').select('id');
-      if (rj){
-        const localIds = new Set(db.jobs.map(j => j.id));
-        const del = rj.filter(r => !localIds.has(r.id)).map(r => r.id);
-        if (del.length) await sb.from('jobs').delete().in('id', del);
-      }
-      
-      if (db.parts.length){
-        const partRows = db.parts.map(p => ({ id: p.id, user_id: cloudUser.id, data: { name: p.name, price: p.price, is_deleted: p.is_deleted }, qty: p.qty, updated_at: new Date(p.updated_at || Date.now()).toISOString() }));
-        const { error: pErr } = await sb.from('parts').upsert(partRows);
-        if (pErr) throw pErr;
-      }
-      const { data: rp } = await sb.from('parts').select('id');
-      if (rp){
-        const localIds = new Set(db.parts.map(p => p.id));
-        const del = rp.filter(r => !localIds.has(r.id)).map(r => r.id);
-        if (del.length) await sb.from('parts').delete().in('id', del);
-      }
-
-      if (db.sales.length){
-        const saleRows = db.sales.map(s => ({ id: s.id, user_id: cloudUser.id, data: s, updated_at: new Date(s.updated_at || Date.now()).toISOString() }));
-        const { error: sErr } = await sb.from('sales').upsert(saleRows);
-        if (sErr) console.warn("Sales sync failed:", sErr);
-      }
-      const { data: rs } = await sb.from('sales').select('id');
-      if (rs){
-        const localIds = new Set(db.sales.map(s => s.id));
-        const del = rs.filter(r => !localIds.has(r.id)).map(r => r.id);
-        if (del.length) await sb.from('sales').delete().in('id', del);
-      }
-
-      if (db.credits.length){
-        const creditRows = db.credits.map(c => ({ id: c.id, user_id: cloudUser.id, data: c, updated_at: new Date(c.updated_at || Date.now()).toISOString() }));
-        const { error: cErr } = await sb.from('credits').upsert(creditRows);
-        if (cErr) console.warn("Credits sync failed:", cErr);
-      }
-      const { data: rc } = await sb.from('credits').select('id');
-      if (rc){
-        const localIds = new Set(db.credits.map(c => c.id));
-        const del = rc.filter(r => !localIds.has(r.id)).map(r => r.id);
-        if (del.length) await sb.from('credits').delete().in('id', del);
-      }
-
-      if (db.creditStock.length){
-        const csRows = db.creditStock.map(c => ({ id: c.id, user_id: cloudUser.id, data: c, updated_at: new Date(c.updated_at || Date.now()).toISOString() }));
-        const { error: csErr } = await sb.from('creditStock').upsert(csRows);
-        if (csErr) console.warn("CreditStock sync failed:", csErr);
-      }
-      const { data: rcs } = await sb.from('creditStock').select('id');
-      if (rcs){
-        const localIds = new Set(db.creditStock.map(c => c.id));
-        const del = rcs.filter(r => !localIds.has(r.id)).map(r => r.id);
-        if (del.length) await sb.from('creditStock').delete().in('id', del);
-      }
-
-      await sb.from('settings').upsert({ user_id: cloudUser.id, data: { shop: db.settings.shop } });
-      setStatus('✅ آخر مزامنة: ' + new Date().toLocaleTimeString('ar-IQ'), 'var(--green)');
-    } catch(e){
-      console.error('[Cloud] sync:', e);
-      setStatus('❌ فشل الرفع: ' + (e.message || 'خطأ'), 'var(--red)');
-    } finally { syncing = false; }
-  }
-
-  async function cloudPull(){
-    if (!cloudReady) return;
-    setStatus('⏳ جارٍ الجلب...');
-    try {
-      const { data: rJobs } = await sb.from('jobs').select('*');
-      if (rJobs){
-        const remoteById = new Map(rJobs.map(r => [r.id, r]));
-        const merged = [], seen = new Set();
-        for (const lj of db.jobs){
-          const rj = remoteById.get(lj.id);
-          if (!rj){ merged.push(lj); continue; }
-          seen.add(lj.id);
-          const lt = new Date(lj.updated_at || 0).getTime();
-          const rt = new Date(rj.updated_at).getTime();
-          merged.push(lt > rt ? lj : normalizeJob(rj.data));
-        }
-        for (const rj of rJobs) if (!seen.has(rj.id)) merged.push(normalizeJob(rj.data));
-        db.jobs = merged;
-      }
-
-      const { data: rParts } = await sb.from('parts').select('*');
-      if (rParts){
-        const remoteById = new Map(rParts.map(r => [r.id, r]));
-        const merged = [], seen = new Set();
-        for (const lp of db.parts){
-          const rp = remoteById.get(lp.id);
-          if (!rp){ merged.push(lp); continue; }
-          seen.add(lp.id);
-          const lt = new Date(lp.updated_at || 0).getTime();
-          const rt = new Date(rp.updated_at).getTime();
-          if(lt > rt) merged.push(lp);
-          else merged.push({ id: rp.id, name: rp.data?.name || '', price: Number(rp.data?.price) || 0, qty: Number(rp.qty), updated_at: rt, is_deleted: !!rp.data?.is_deleted });
-        }
-        for (const rp of rParts) if (!seen.has(rp.id)) merged.push({ id: rp.id, name: rp.data?.name || '', price: Number(rp.data?.price) || 0, qty: Number(rp.qty), updated_at: new Date(rp.updated_at).getTime(), is_deleted: !!rp.data?.is_deleted });
-        db.parts = merged;
-      }
-
-      const { data: rSales } = await sb.from('sales').select('*');
-      if (rSales){
-        const remoteById = new Map(rSales.map(r => [r.id, r]));
-        const merged = [], seen = new Set();
-        for (const ls of db.sales){
-          const rs = remoteById.get(ls.id);
-          if (!rs){ merged.push(ls); continue; }
-          seen.add(ls.id);
-          const lt = new Date(ls.updated_at || 0).getTime();
-          const rt = new Date(rs.updated_at).getTime();
-          merged.push(lt > rt ? ls : normalizeSale(rs.data));
-        }
-        for (const rs of rSales) if (!seen.has(rs.id)) merged.push(normalizeSale(rs.data));
-        db.sales = merged;
-      }
-
-      const { data: rCredits } = await sb.from('credits').select('*');
-      if (rCredits){
-        const remoteById = new Map(rCredits.map(r => [r.id, r]));
-        const merged = [], seen = new Set();
-        for (const lc of db.credits){
-          const rc = remoteById.get(lc.id);
-          if (!rc){ merged.push(lc); continue; }
-          seen.add(lc.id);
-          const lt = new Date(lc.updated_at || 0).getTime();
-          const rt = new Date(rc.updated_at).getTime();
-          merged.push(lt > rt ? lc : normalizeCredit(rc.data));
-        }
-        for (const rc of rCredits) if (!seen.has(rc.id)) merged.push(normalizeCredit(rc.data));
-        db.credits = merged;
-      }
-
-      const { data: rCS } = await sb.from('creditStock').select('*');
-      if (rCS){
-        const remoteById = new Map(rCS.map(r => [r.id, r]));
-        const merged = [], seen = new Set();
-        for (const lcs of db.creditStock){
-          const rcs = remoteById.get(lcs.id);
-          if (!rcs){ merged.push(lcs); continue; }
-          seen.add(lcs.id);
-          const lt = new Date(lcs.updated_at || 0).getTime();
-          const rt = new Date(rcs.updated_at).getTime();
-          merged.push(lt > rt ? lcs : normalizeCreditStock(rcs.data));
-        }
-        for (const rcs of rCS) if (!seen.has(rcs.id)) merged.push(normalizeCreditStock(rcs.data));
-        db.creditStock = merged;
-      }
-
-      const { data: rSet } = await sb.from('settings').select('*').eq('user_id', cloudUser.id).maybeSingle();
-      if (rSet?.data?.shop) db.settings.shop = rSet.data.shop;
-      lsSave(); render(); loadShopInfoToForm();
-      setStatus('✅ تم الجلب', 'var(--green)');
-    } catch(e){
-      console.error('[Cloud] pull:', e);
-      setStatus('❌ فشل الجلب: ' + (e.message || 'خطأ'), 'var(--red)');
-    }
-  }
-
-  function cloudSubscribe(){
-    if (cloudChannel) return;
-    cloudChannel = sb.channel('smartfix-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, cloudPull)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'parts' }, cloudPull)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'sales' }, cloudPull)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'credits' }, cloudPull)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'creditStock' }, cloudPull)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, cloudPull)
-      .subscribe();
-  }
-
-  function wrapFunctions(){
-    const _saveDB = saveDB;
-    window.saveDB = function(){ _saveDB.apply(this, arguments); scheduleCloudSync(); };
-    const _adjustStock = adjustStock;
-    window.adjustStock = function(id, delta){ _adjustStock(id, delta); scheduleCloudSync(); };
-    function wrapQtyChange(fn){
-      return function(){
-        const r = fn.apply(this, arguments);
-        scheduleCloudSync();
-        return r;
-      };
-    }
-    window.addPartToJob = wrapQtyChange(addPartToJob);
-    window.removePartFromJob = wrapQtyChange(removePartFromJob);
-    window.saveSaleHandler = wrapQtyChange(saveSaleHandler);
-    window.deleteSale = wrapQtyChange(deleteSale);
-    window.saveCreditHandler = wrapQtyChange(saveCreditHandler);
-    window.deleteCredit = wrapQtyChange(deleteCredit);
-    window.addCreditStockHandler = wrapQtyChange(addCreditStockHandler);
-    window.deleteCreditStock = wrapQtyChange(deleteCreditStock);
-    window.saveCreditSaleHandler = wrapQtyChange(saveCreditSaleHandler);
-  }
-
-  async function initCloud(){
-    injectUI();
-    wrapFunctions();
-    $('cloudLoginBtn').addEventListener('click', login);
-    $('cloudLogoutBtn').addEventListener('click', logout);
-    $('cloudSyncBtn').addEventListener('click', async () => { await cloudPull(); await cloudSync(); });
-    $('cloudPassword').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-    window.addEventListener('online', () => { if (cloudReady) cloudSync(); });
-    try {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session){
-        cloudUser = session.user; cloudReady = true; updateUI();
-        await cloudPull(); cloudSubscribe(); await cloudSync();
-      } else {
-        updateUI();
-      }
-    } catch(e){ console.warn('[Cloud] session restore:', e); updateUI(); }
-    sb.auth.onAuthStateChange((ev, sess) => {
-      if (ev === 'SIGNED_OUT'){ cloudUser = null; cloudReady = false; updateUI(); }
-    });
-  }
-
-  setTimeout(() => {
-    if (!$('setupWizard').classList.contains('hidden')) return;
-    if (!$('licenseGate').classList.contains('hidden')) return;
-    initCloud();
-  }, 100);
-}
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tryStart);
-else tryStart();
-})();
-</script>
 <script>
 /* ===== Smart Fix — Android bridge (APK only) ===== */
 (function () {

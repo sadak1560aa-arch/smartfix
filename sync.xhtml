@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar" xml:lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0b1220"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>إعداد المزامنة — Smart Fix</title>
+<style>/*<![CDATA[*/
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0b1220;color:#e8eefc;
+       padding:18px 14px 40px;line-height:1.7}
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;margin-bottom:18px}
+  h1{font-size:1.22rem;margin:0 0 6px}
+  .sub{color:#93a4c4;font-size:.9rem;margin:0}
+  .card{background:#111c33;border:1px solid #22314f;border-radius:16px;padding:16px;margin:0 0 14px}
+  .card h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .num{background:#2563eb;color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;
+       align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex:0 0 auto}
+  .val{width:100%;background:#0b1220;border:1px solid #2a3a5c;color:#cfe0ff;border-radius:10px;
+       padding:10px;font-size:.78rem;word-break:break-all;font-family:ui-monospace,Consolas,monospace;
+       resize:none;direction:ltr;text-align:left}
+  button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;font-size:1rem;font-weight:700;
+         font-family:inherit;cursor:pointer;background:#2563eb;color:#fff;transition:.15s}
+  button:active{transform:scale(.985);background:#1d4ed8}
+  button.ok{background:#15803d}
+  .ghost{background:#1b2a47;color:#cfe0ff}
+  ol,ul{margin:8px 0 0;padding-inline-start:22px}
+  li{margin-bottom:6px;font-size:.92rem}
+  .muted{color:#93a4c4;font-size:.85rem}
+  .hint{background:#14243f;border-inline-start:3px solid #38bdf8;padding:10px 12px;border-radius:8px;
+        font-size:.86rem;color:#bfd4f5;margin-top:10px}
+  .warn{background:#2b1608;border-inline-start:3px solid #f59e0b;padding:10px 12px;border-radius:8px;
+        font-size:.84rem;color:#fcd7a1;margin-top:10px}
+  .status{margin-top:12px;font-size:.88rem;border-radius:10px;padding:10px 12px;background:#14243f;color:#bfd4f5}
+  .status.good{background:#0f2d1e;color:#86efac}
+  .status.bad{background:#2d0f14;color:#fca5a5}
+  a{color:#7dd3fc}
+  .foot{text-align:center;color:#6b7d9e;font-size:.78rem;margin-top:22px}
+/*]]>*/</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>📱 إعداد المزامنة على الهاتف</h1>
+  <p class="sub">Smart Fix — ربط التطبيق بـ Google Sheets</p>
+</header>
+
+<div class="card">
+  <h2><span class="num">1</span> انسخ رابط المزامنة</h2>
+  <textarea class="val" id="url" readonly="readonly" rows="4">https://script.google.com/macros/s/AKfycbzz3BCOAsEHxKO2Q1I3Q8n7Bp0qopzoD2Q0G3IScX_ckxzm0pvKGnT6ZL5zkYl_4dcS/exec</textarea>
+  <button id="copyUrl">📋 نسخ الرابط</button>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span> انسخ المفتاح السري</h2>
+  <textarea class="val" id="key" readonly="readonly" rows="1">SFX-2026-Hadi-Q7m2</textarea>
+  <button id="copyKey">🔑 نسخ المفتاح</button>
+  <button class="ghost" id="copyBoth">📋 نسخ الرابط والمفتاح سوا</button>
+  <div class="warn">🔒 هذا الرابط خاص بك — لا تشاركه مع أي أحد (فيه مفتاح بياناتك).</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span> داخل التطبيق</h2>
+  <ol>
+    <li>افتح <b>Smart Fix</b></li>
+    <li>روح <b>الإعدادات</b> ⚙️ → قسم <b>«المزامنة مع Google Sheets»</b></li>
+    <li>خانة <b>رابط Web App</b> → الصق الرابط <span class="muted">(اضغط مطوّلاً → لصق)</span></li>
+    <li>خانة <b>مفتاح API السري</b> → الصق المفتاح</li>
+    <li>اضغط <b>«حفظ إعدادات المزامنة»</b></li>
+    <li>اضغط <b>«⬆️ رفع إلى Google Sheets»</b> ثم <b>OK</b></li>
+  </ol>
+  <div class="hint">✅ علامة النجاح: <b>«تم رفع (رقم) طلب»</b> بالأخضر. لو طلع أحمر — صوّر الشاشة وأرسلها.</div>
+</div>
+
+<div class="card">
+  <h2><span class="num">4</span> فحص الاتصال (من هذا الهاتف)</h2>
+  <button class="ghost" id="test">🔍 فحص الاتصال بالسكربت</button>
+  <div class="status" id="status">ما انفحص بعد.</div>
+  <p class="muted" style="margin:10px 0 0">الفحص يجرّب نفس الرفع اللي يسويه التطبيق — لو طلع ✅ يعني كل شي جاهز.</p>
+</div>
+
+<div class="card">
+  <h2>📊 ملف البيانات</h2>
+  <p class="muted" style="margin:0">كل الطلبات تنزل هنا:</p>
+  <p style="margin:6px 0 0"><a href="https://docs.google.com/spreadsheets/d/1qJbym-O8URifqXLKdfS9i7_oDdr8zIhCv4HohoIWJIU/edit" target="_blank" rel="noopener">فتح Google Sheets ↗</a></p>
+</div>
+
+<div class="foot">
+  Smart Fix — 0777 769 8560
+</div>
+
+</div>
+
+<script>//<![CDATA[
+function copyText(txt, btn, okLabel) {
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = okLabel;
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('ok'); }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else fallback();
+
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, 99999);
+    try { document.execCommand('copy'); done(); }
+    catch (e) { alert('انسخ النص يدوياً:\n' + txt); }
+    document.body.removeChild(ta);
+  }
+}
+
+const urlEl = document.getElementById('url');
+const keyEl = document.getElementById('key');
+
+document.getElementById('copyUrl').onclick = function () {
+  copyText(urlEl.value.trim(), this, '✅ انسخ');
+};
+document.getElementById('copyKey').onclick = function () {
+  copyText(keyEl.value.trim(), this, '✅ انسخ');
+};
+document.getElementById('copyBoth').onclick = function () {
+  copyText('الرابط:\n' + urlEl.value.trim() + '\n\nالمفتاح:\n' + keyEl.value.trim(), this, '✅ انسخ');
+};
+
+const st = document.getElementById('status');
+const btn = document.getElementById('test');
+btn.onclick = async function () {
+  btn.disabled = true;
+  st.className = 'status';
+  st.textContent = '⏳ جارٍ الفحص...';
+  try {
+    const r = await fetch(urlEl.value.trim(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ apiKey: keyEl.value.trim(), action: 'pull' })
+    });
+    const j = await r.json();
+    if (j && j.ok) {
+      st.className = 'status good';
+      st.innerHTML = '✅ الاتصال شغّال والمفتاح صحيح.<br/>عدد الطلبات المحفوظة حالياً: <b>' +
+        (j.jobs ? j.jobs.length : 0) + '</b><br/>' +
+        '<a href="https://docs.google.com/spreadsheets/d/1qJbym-O8URifqXLKdfS9i7_oDdr8zIhCv4HohoIWJIU/edit" target="_blank" rel="noopener">فتح ملف البيانات ↗</a>';
+    } else if (j && j.error === 'unauthorized') {
+      st.className = 'status bad';
+      st.textContent = '❌ المفتاح غير مطابق — تأكد من نسخه كامل.';
+    } else {
+      st.className = 'status bad';
+      st.textContent = '❌ رد غير متوقع: ' + JSON.stringify(j).slice(0, 120);
+    }
+  } catch (e) {
+    st.className = 'status bad';
+    st.textContent = '❌ فشل الاتصال: ' + e.message;
+  }
+  btn.disabled = false;
+};
+//]]></script>
+</body>
+</html>
