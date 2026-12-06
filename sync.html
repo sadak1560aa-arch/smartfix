@@ -50,13 +50,13 @@
 
 <div class="card">
   <h2><span class="num">1</span> انسخ رابط المزامنة</h2>
-  <textarea class="val" id="url" readonly rows="4">https://script.google.com/macros/s/AKfycbzz3BCOAsEHxKO2Q1I3Q8n7Bp0qopzoD2Q0G3IScX_ckxzm0pvKGnT6ZL5zkYl_4dcS/exec</textarea>
+  <textarea class="val" id="url" readonly rows="4">https://script.google.com/macros/s/AKfycbyMkWp6-Xj-a1qY4_yiofmGty1imTvieJhIruf8biF8SKA8-Fb3NfdymvbYeb1rvddvqg/exec</textarea>
   <button id="copyUrl">📋 نسخ الرابط</button>
 </div>
 
 <div class="card">
   <h2><span class="num">2</span> انسخ المفتاح السري</h2>
-  <textarea class="val" id="key" readonly rows="1">SFX-2026-Hadi-Q7m2</textarea>
+  <textarea class="val" id="key" readonly rows="1">SFX-2026-HADI-8K4P</textarea>
   <button id="copyKey">🔑 نسخ المفتاح</button>
   <button class="ghost" id="copyBoth">📋 نسخ الرابط والمفتاح سوا</button>
   <div class="warn">🔒 هذا الرابط خاص بك — لا تشاركه مع أي أحد (فيه مفتاح بياناتك).</div>
@@ -85,7 +85,7 @@
 <div class="card">
   <h2>📊 ملف البيانات</h2>
   <p class="muted" style="margin:0">كل الطلبات تنزل هنا:</p>
-  <p style="margin:6px 0 0"><a href="https://docs.google.com/spreadsheets/d/1qJbym-O8URifqXLKdfS9i7_oDdr8zIhCv4HohoIWJIU/edit" target="_blank" rel="noopener">فتح Google Sheets ↗</a></p>
+  <p style="margin:6px 0 0"><a href="https://docs.google.com/spreadsheets/d/14n8eowUJt5PdgP_NBtcoEMYdElLngdRjDVnXnfY55rI/edit" target="_blank" rel="noopener">فتح Google Sheets ↗</a></p>
 </div>
 
 <div class="foot">
@@ -149,7 +149,7 @@ btn.onclick = async function () {
       st.className = 'status good';
       st.innerHTML = '✅ الاتصال شغّال والمفتاح صحيح.<br>عدد الطلبات المحفوظة حالياً: <b>' +
         (j.jobs ? j.jobs.length : 0) + '</b><br>' +
-        '<a href="https://docs.google.com/spreadsheets/d/1qJbym-O8URifqXLKdfS9i7_oDdr8zIhCv4HohoIWJIU/edit" target="_blank" rel="noopener">فتح ملف البيانات ↗</a>';
+        '<a href="https://docs.google.com/spreadsheets/d/14n8eowUJt5PdgP_NBtcoEMYdElLngdRjDVnXnfY55rI/edit" target="_blank" rel="noopener">فتح ملف البيانات ↗</a>';
     } else if (j && j.error === 'unauthorized') {
       st.className = 'status bad';
       st.textContent = '❌ المفتاح غير مطابق — تأكد من نسخه كامل.';
