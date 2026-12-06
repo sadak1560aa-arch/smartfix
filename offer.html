@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#1e3a8a">
 <title>Smart Fix — برنامج إدارة ورشة صيانة الهواتف | تحميل مباشر</title>
 <meta name="description" content="برنامج عربي لإدارة ورشة صيانة الهواتف: طلبات الصيانة، المخزون، البيع، الأرصدة الرقمية، والتقارير. تحميل مباشر لأندرويد وويندوز، تجربة 14 يوم مجاناً، وتفعيل دائم بدون اشتراك شهري.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Fix">
+<meta property="og:title" content="Smart Fix — برنامج إدارة ورشة صيانة الهواتف">
+<meta property="og:description" content="طلبات الصيانة، المخزون، البيع، الأرصدة الرقمية، والتقارير — عربي بالكامل، يشتغل بدون إنترنت. تجربة 14 يوم مجاناً.">
+<meta property="og:image" content="https://sadak1560aa-arch.github.io/smartfix/img/feature.png">
+<meta property="og:url" content="https://sadak1560aa-arch.github.io/smartfix/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Fix — برنامج إدارة ورشة صيانة الهواتف">
+<meta name="twitter:description" content="برنامج عربي لإدارة ورشة صيانة الهواتف — تحميل مباشر وتجربة 14 يوم مجاناً.">
+<meta name="twitter:image" content="https://sadak1560aa-arch.github.io/smartfix/img/feature.png">
 <style>
   :root{
     --navy:#1e3a8a; --navy2:#1e40af; --blue:#2563eb; --gold:#e6b84a;
@@ -142,6 +152,17 @@
   }
   @media (max-width:860px){.dl-grid{grid-template-columns:1fr}}
 
+  /* ---------- Gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .shot{
+    margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(22,35,58,.05);display:flex;flex-direction:column
+  }
+  .shot img{display:block;width:100%;height:auto;background:#eef2f8}
+  .shot .cap{padding:10px 12px;font-size:13px;font-weight:800;color:var(--navy)}
+  @media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.gallery{grid-template-columns:1fr}}
+
   /* ---------- FAQ ---------- */
   details{
     background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px
@@ -211,7 +232,7 @@
         </ul>
         <div class="cta-row">
           <a class="btn btn-wa" id="waHero" href="https://wa.me/9647777698560" target="_blank" rel="noopener">💬 اشتري الآن على واتساب</a>
-          <a class="btn btn-wa" href="https://wa.me/9647777698560?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D9%88%D8%A8%20%28%D9%88%D9%8A%D9%86%D8%AF%D9%88%D8%B2%29%20%D9%85%D9%86%20Smart%20Fix" target="_blank" rel="noopener">⬇️ نزّل النسخة (أندرويد + ويندوز)</a>
+          <a class="btn btn-wa" href="#download">⬇️ نزّل النسخة (أندرويد + ويندوز)</a>
           <a class="btn btn-ghost" href="app.html" target="_blank" rel="noopener">🆓 جرّب 14 يوم</a>
           <a class="btn btn-ghost" href="#desktop">🖥️ نسخة الحاسوب</a>
         </div>
@@ -244,6 +265,22 @@
       <div class="card"><div class="ico">☁️</div><h3>مزامنة سحابية</h3><p>اربط جوالك وحاسوب الورشة، وتشوف نفس البيانات على الاثنين.</p></div>
       <div class="card"><div class="ico">🩺</div><h3>تشخيص أولي</h3><p>خطوات فحص مقترحة للأعطال الشائعة قبل ما تفتح الجهاز.</p></div>
       <div class="card"><div class="ico">🔒</div><h3>حماية ونسخ احتياطي</h3><p>قفل PIN، ونسخة احتياطية بضغطة — وثبّته كتطبيق على الشاشة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">شوف البرنامج</p>
+    <h2>واجهة عربية… نظيفة وسهلة</h2>
+    <p class="lead">لقطات من داخل التطبيق — نفس الشكل والسهولة على الجوال والحاسوب.</p>
+    <div class="gallery">
+      <figure class="shot"><img src="img/home.png" alt="الشاشة الرئيسية في Smart Fix" loading="lazy"><figcaption class="cap">الشاشة الرئيسية</figcaption></figure>
+      <figure class="shot"><img src="img/jobs.png" alt="شاشة طلبات الصيانة" loading="lazy"><figcaption class="cap">طلبات الصيانة</figcaption></figure>
+      <figure class="shot"><img src="img/inventory.png" alt="شاشة المخزون وقطع الغيار" loading="lazy"><figcaption class="cap">المخزون وقطع الغيار</figcaption></figure>
+      <figure class="shot"><img src="img/sales.png" alt="شاشة البيع والفواتير" loading="lazy"><figcaption class="cap">البيع والفواتير</figcaption></figure>
+      <figure class="shot"><img src="img/reports.png" alt="شاشة التقارير والأرباح" loading="lazy"><figcaption class="cap">التقارير والأرباح</figcaption></figure>
+      <figure class="shot"><img src="img/diagnosis.png" alt="شاشة التشخيص الأولي" loading="lazy"><figcaption class="cap">التشخيص الأولي</figcaption></figure>
     </div>
   </div>
 </section>
@@ -328,7 +365,7 @@
         <div class="ico">📱</div>
         <h3>نسخة الأندرويد</h3>
         <p>تطبيق الجوال — تشخيص، طلبات، مبيعات، مخزون، تقارير. عربي بالكامل.</p>
-        <div class="meta">ملف APK · 268 كيلوبايت · أندرويد 6.0 فما فوق</div>
+        <div class="meta">ملف APK · 269 كيلوبايت · أندرويد 6.0 فما فوق</div>
         <a class="btn btn-wa" href="download/SmartFix-6.1.apk" download="SmartFix-6.1.apk">⬇️ تحميل نسخة الهاتف (APK)</a>
         <div class="tip">
           📌 بعد التحميل: افتح الملف، وفعّل «تثبيت من مصادر غير معروفة» لمتصفح Chrome،
@@ -340,13 +377,18 @@
         <div class="ico">🖥️</div>
         <h3>نسخة الحاسوب (ويندوز)</h3>
         <p>مثبّت واحد بضغطة — يشتغل على ويندوز 10 و 11، مع اختصارات سطح المكتب.</p>
-        <div class="meta">ملف EXE · 716 كيلوبايت · ويندوز 10/11</div>
+        <div class="meta">ملف EXE · 878 كيلوبايت · ويندوز 10/11</div>
         <a class="btn btn-wa" href="download/SmartFix-6.1-Setup.exe" download="SmartFix-6.1-Setup.exe">⬇️ تحميل نسخة الحاسوب (EXE)</a>
         <div class="tip">
           📌 لو ظهر تحذير SmartScreen: اضغط «مزيد من المعلومات» ← «تشغيل على أي حال».
           تتوفر أيضاً نسخة محمولة على فلاشة — كلّمنا وبعثها لك.
         </div>
       </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-ghost" href="download/SmartFix-Package.zip" download>📦 تحميل الحزمة الكاملة (ZIP)</a>
+      <a class="btn btn-ghost" href="download/SmartFix-Videos.zip" download>🎬 تحميل الفيديوهات (ZIP)</a>
     </div>
 
     <div class="note-box">
@@ -425,7 +467,8 @@
     <h2>قبل ما تشتري</h2>
 
     <details open><summary>هل يحتاج إنترنت؟</summary><p>لا. البرنامج يشتغل على جهازك بدون إنترنت. المزامنة السحابية اختيارية — تفعّلها فقط إذا تريد نفس البيانات على أكثر من جهاز.</p></details>
-    <details><summary>وين تنحفظ بياناتي؟</summary><p>على جهازك أولاً. وإذا فعّلت المزامنة، تنحفظ كذلك بحساب سحابي خاص فيك (Supabase مجاني) — إنت صاحب البيانات.</p></details>
+    <details><summary>وين تنحفظ بياناتي؟</summary><p>على جهازك أولاً. وإذا فعّلت المزامنة، تنحفظ كذلك بملف Google Sheets خاص فيك (مجاني) — إنت صاحب البيانات.</p></details>
+    <details><summary>كيف أزامن بياناتي مع Google Sheets؟</summary><p>افتح <a href="sync.html" style="color:var(--navy)">صفحة إعداد المزامنة</a>، وانسخ الرابط والمفتاح، والصقهما داخل التطبيق في الإعدادات ← «المزامنة مع Google Sheets»، ثم اضغط «⬆️ رفع إلى Google Sheets».</p></details>
     <details><summary>هل أدفع شهرياً؟</summary><p>لا. دفعة واحدة، والتفعيل دائم. عرض الإطلاق يشمل تحديثات سنة كاملة.</p></details>
     <details><summary>على كم جهاز يشتغل؟</summary><p>التفعيل الواحد لجهاز واحد. إذا تريد على جوال وحاسوب، اطلب تفعيل إضافي بسعر مخفّض.</p></details>
     <details><summary>إذا غيّرت الجوال أو حصلت مشكلة؟</summary><p>راسلنا على واتساب، وننقل لك التفعيل لجهازك الجديد.</p></details>
@@ -452,9 +495,10 @@
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="card" style="text-align:center;padding:16px 18px">
+    <div class="card" style="text-align:center;padding:18px">
       <b>☁️ المزامنة مع Google Sheets متوفرة</b>
-      <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">اطلب الرابط والمفتاح الخاص بك على واتساب: <a href="https://wa.me/9647777698560" target="_blank" rel="noopener" style="color:var(--navy)">0777 769 8560</a> — كل زبون مفتاح منفصل.</p>
+      <p style="margin:6px 0 14px;font-size:13.5px;color:var(--muted)">اربط بياناتك بملف Google Sheets خاص فيك — الرابط والمفتاح جاهزين في صفحة الإعداد خطوة بخطوة.</p>
+      <a class="btn btn-wa btn-sm" href="sync.html">⚙️ فتح صفحة إعداد المزامنة</a>
     </div>
   </div>
 </section>
