@@ -1,0 +1,19 @@
+[package]
+name = "tauri-plugin-smartfix"
+version = "0.1.0"
+description = "Native printing and file export for Smart Fix"
+edition = "2021"
+links = "tauri-plugin-smartfix"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2" }
+
+[target.'cfg(windows)'.dependencies]
+mime_guess = "2"
+rfd = "0.15"
