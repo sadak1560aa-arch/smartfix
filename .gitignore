@@ -7,3 +7,7 @@
 /src-tauri/keystore.properties
 /src-tauri/*.jks
 /src-tauri/*.keystore
+*.pfx
+*.p12
+*.pvk
+*.spc
