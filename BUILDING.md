@@ -1,0 +1,38 @@
+# Building Smart Fix
+
+Smart Fix is a Tauri 2 application. Its web interface is assembled from the repository-root `app.html` and `manifest.json`; the Rust and Android plugin sources live under `src-tauri`.
+
+## Prerequisites
+
+- Rust stable, Cargo, and the Tauri CLI v2 (`cargo install tauri-cli --version "^2"`).
+- Windows desktop builds: Visual Studio C++ Build Tools, plus NSIS and/or WiX for the selected installer.
+- Android builds: JDK 17, Android Studio, Android SDK Platform 37, and the NDK/CMake components required by Tauri.
+
+## Windows installers
+
+From the repository root:
+
+```powershell
+cargo tauri build --bundles nsis,msi
+```
+
+Installers are written under `src-tauri\target\release\bundle\`. They are unsigned; a trusted code-signing certificate is required for a production Windows release.
+
+## Android testing APK
+
+Initialize the generated Android project once, then build:
+
+```powershell
+cargo tauri android init
+cargo tauri android build --debug --apk --target aarch64
+```
+
+The APK is written under `src-tauri\gen\android\app\build\outputs\apk\`. Android release builds require the owner's private keystore. Never commit the keystore, passwords, or generated signing properties; the repository ignores these files.
+
+## Platform notes
+
+- Android minimum supported version: Android 10 (API 29).
+- Android application ID: `com.smartfix.app`.
+- Android exports are saved through the system Downloads collection; Windows exports use the Save dialog.
+- Existing browser data is not automatically migrated from the deleted Android or Windows wrappers. Import a Smart Fix JSON backup when moving data.
+- Signing keys and sync credentials are not included in the repository.

@@ -140,7 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <body>
 <script>
   (function() {
-    const allowedDomains = ["sadak1560aa-arch.github.io", "appassets.androidplatform.net", "smartfix.local", "localhost", "127.0.0.1", ""];
+    const allowedDomains = ["sadak1560aa-arch.github.io", "appassets.androidplatform.net", "tauri.localhost", "smartfix.local", "localhost", "127.0.0.1", ""];
     if (!allowedDomains.includes(window.location.hostname)) {
       document.documentElement.innerHTML = '<body style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; background:#1e3a8a; color:white; font-family:Tahoma; text-align:center; padding:20px; margin:0;"><h1 style="color:#e6b84a; font-size:2rem; margin-bottom:10px;">⚠️ نسخة غير مرخصة</h1><p style="font-size:1.2rem;">هذا البرنامج مرخص للعمل على موقع محدد فقط.</p></body>';
       throw new Error("Unauthorized Domain");
@@ -544,13 +544,31 @@ const CFG_VERSION_KEY = 'smartfix_version';
 const TRIAL_DAYS = 14;
 
 /* ===== مخزن ثابت (أندرويد SharedPreferences / ملف على الحاسوب) ===== */
+function getNativeBridge(){
+  if(window.SmartFixPlatformBridge)return window.SmartFixPlatformBridge;
+  if(window.AndroidBridge)return window.AndroidBridge;
+  const tauri=window.__TAURI__;
+  const invoke=tauri&&tauri.core&&tauri.core.invoke;
+  if(typeof invoke!=='function')return null;
+  const bridge={
+    getStore:function(key){try{return localStorage.getItem('smartfix_native_'+key)||'';}catch(e){return '';}},
+    setStore:function(key,value){localStorage.setItem('smartfix_native_'+key,String(value));},
+    pickFile:function(accept){return invoke('plugin:smartfix|pick_file',{accept:accept});},
+    printHtml:function(html){invoke('plugin:smartfix|print_html',{html:html}).catch(function(){alert('تعذرت طباعة المستند.');});},
+    saveFile:function(name,mimeType,dataUrl){invoke('plugin:smartfix|save_file',{name:name,mimeType:mimeType,dataUrl:dataUrl}).catch(function(){alert('تعذر حفظ الملف.');});},
+    toast:function(message){invoke('plugin:smartfix|toast',{message:message}).catch(function(){alert(message);});}
+  };
+  window.SmartFixPlatformBridge=bridge;
+  window.AndroidBridge=bridge;
+  return bridge;
+}
 function nativeGet(k){
-  try { if (window.AndroidBridge && typeof window.AndroidBridge.getStore === 'function'){ const v = window.AndroidBridge.getStore(k); if (v) return String(v); } } catch(e){}
+  try { const bridge=getNativeBridge(); if (bridge && typeof bridge.getStore === 'function'){ const v = bridge.getStore(k); if (v) return String(v); } } catch(e){}
   try { if (window.__sfStore && window.__sfStore[k]) return String(window.__sfStore[k]); } catch(e){}
   return '';
 }
 function nativeSet(k, v){
-  try { if (window.AndroidBridge && typeof window.AndroidBridge.setStore === 'function'){ window.AndroidBridge.setStore(k, String(v)); return; } } catch(e){}
+  try { const bridge=getNativeBridge(); if (bridge && typeof bridge.setStore === 'function'){ bridge.setStore(k, String(v)); return; } } catch(e){}
   try { if (window.__sfStoreSave) { window.__sfStoreSave(k, String(v)); return; } } catch(e){}
 }
 
@@ -592,7 +610,7 @@ function randHex(len){
 
 /* رقم الجهاز — مربوط بعتاد الجهاز (Android ID / MachineGuid) ويبقى ثابتاً */
 function hardwareId(){
-  try { if (window.AndroidBridge && typeof window.AndroidBridge.deviceId === 'function'){ const v = window.AndroidBridge.deviceId(); if (v) return String(v); } } catch(e){}
+  try { const bridge=getNativeBridge(); if (bridge && typeof bridge.deviceId === 'function'){ const v = bridge.deviceId(); if (v) return String(v); } } catch(e){}
   try { if (window.__sfHwId) return String(window.__sfHwId); } catch(e){}
   return '';
 }
@@ -1195,19 +1213,24 @@ function _printViaIframe(url, blob){
   f.src=url;
 }
 function _printHtmlDoc(html){
-  if (window.AndroidBridge && typeof window.AndroidBridge.printHtml === 'function') { try { window.AndroidBridge.printHtml(html); return; } catch(e){} }
+  const bridge=getNativeBridge();
+  if (bridge && typeof bridge.printHtml === 'function') { bridge.printHtml(html); return; }
   const w=window.open('','_blank');
-  if(w){ w.document.write(html); w.document.close(); w.onload=function(){w.print();}; return; }
+  if(w){ w.onload=function(){w.print();}; w.document.write(html); w.document.close(); return; }
   const blob=new Blob([html],{type:'text/html'});
   const url=URL.createObjectURL(blob);
   _printViaIframe(url, blob);
 }
 async function printJob(id){
   const j=db.jobs.find(x=>x.id===id);if(!j)return;
+  const bridge=getNativeBridge();
+  const printWindow=bridge&&typeof bridge.printHtml==='function'?null:window.open('','_blank');
   const shop=db.settings.shop||{};
   const partsTotal=j.partsUsed.reduce((s,p)=>s+p.price*p.qty,0);
   const total=j.price+partsTotal;
-  const photo=await getPhotoData(j.photoId);
+  let photo;
+  try { photo=await getPhotoData(j.photoId); }
+  catch(error){if(printWindow&&!printWindow.closed)printWindow.close();throw error;}
   const partsRows=j.partsUsed.length?j.partsUsed.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+p.qty+'</td><td>'+(p.price*p.qty).toLocaleString('en-US')+' د.ع</td></tr>').join(''):'<tr><td colspan="3" style="text-align:center;color:#999">لا قطع</td></tr>';
   const logoHtml=(shop.logo && validPhotoData(shop.logo))?'<img src="'+shop.logo+'" class="brand-logo" alt="logo">':'';
   const photoHtml=(photo && validPhotoData(photo))?'<div class="photo-section"><h4>صورة الجهاز عند الاستلام</h4><img src="'+photo+'" alt="صورة الجهاز"></div>':'';
@@ -1266,11 +1289,11 @@ async function printJob(id){
     <button onclick="window.print()" style="background:#2563eb;color:#fff;border:0;padding:12px 24px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">🖨️ طباعة / حفظ PDF</button>
     </div></body></html>`;
 
-  if (window.AndroidBridge && typeof window.AndroidBridge.printHtml === 'function') { try { window.AndroidBridge.printHtml(html); return; } catch(e){} }
-  const blob = new Blob([html], {type: 'text/html'});
-  const url = URL.createObjectURL(blob);
-  const w = window.open(url, '_blank');
-  if(!w){ _printViaIframe(url, blob); }
+  if(bridge&&typeof bridge.printHtml==='function'){bridge.printHtml(html);return;}
+  if(printWindow&&!printWindow.closed){printWindow.onload=function(){printWindow.print();};printWindow.document.write(html);printWindow.document.close();return;}
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  _printViaIframe(url,blob);
 }
 
 // ---------------------------------------------------------
@@ -1434,11 +1457,7 @@ function printSaleInvoice(id) {
     <button onclick="window.print()" style="background:#2563eb;color:#fff;border:0;padding:12px 24px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">🖨️ طباعة الفاتورة</button>
     </div></body></html>`;
 
-  if (window.AndroidBridge && typeof window.AndroidBridge.printHtml === 'function') { try { window.AndroidBridge.printHtml(html); return; } catch(e){} }
-  const blob = new Blob([html], {type: 'text/html'});
-  const url = URL.createObjectURL(blob);
-  const w = window.open(url, '_blank');
-  if(!w){ _printViaIframe(url, blob); }
+  _printHtmlDoc(html);
 }
 
 // ---------------------------------------------------------
@@ -1676,11 +1695,7 @@ function printCreditInvoice(id) {
     <button onclick="window.print()" style="background:#2563eb;color:#fff;border:0;padding:12px 24px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">🖨️ طباعة الفاتورة</button>
     </div></body></html>`;
 
-  if (window.AndroidBridge && typeof window.AndroidBridge.printHtml === 'function') { try { window.AndroidBridge.printHtml(html); return; } catch(e){} }
-  const blob = new Blob([html], {type: 'text/html'});
-  const url = URL.createObjectURL(blob);
-  const w = window.open(url, '_blank');
-  if(!w){ _printViaIframe(url, blob); }
+  _printHtmlDoc(html);
 }
 
 // ---------------------------------------------------------
@@ -2173,6 +2188,7 @@ function updatePinStatus(){
 
 let deferredInstallPrompt=null;
 function setupPWA(){
+  if(getNativeBridge()){const btn=document.getElementById('installBtn');if(btn)btn.style.display='none';return;}
   window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault();
     deferredInstallPrompt=e;
@@ -2534,44 +2550,34 @@ document.addEventListener('DOMContentLoaded',init);
 </script>
 
 <script>
-/* ===== Smart Fix — Android bridge (APK only) ===== */
+/* ===== Smart Fix native file exports ===== */
 (function () {
-  if (!window.AndroidBridge) return;
+  var bridge = getNativeBridge();
+  if (!bridge) return;
 
-  // 1) window.open('') is used for printing: collect the HTML and send it to the native print service
-  var nativeOpen = window.open;
-  window.open = function (url) {
-    if (url) {
-      try { return nativeOpen ? nativeOpen.apply(window, arguments) : null; } catch (e) { return null; }
-    }
-    var html = '';
-    var done = false;
-    var fake = {
-      document: {
-        write: function (s) { html += s; },
-        writeln: function (s) { html += s + '\n'; },
-        open: function () { return this; },
-        close: function () {
-          setTimeout(function () {
-            if (typeof fake.onload === 'function') { try { fake.onload(); } catch (e) {} }
-            else { fake.print(); }
-          }, 80);
-        },
-        body: { appendChild: function () {}, innerHTML: '' }
-      },
-      print: function () {
-        if (done) return;
-        done = true;
-        try { window.AndroidBridge.printHtml(html); } catch (e) {}
-      },
-      focus: function () {},
-      close: function () {},
-      alert: function () {}
-    };
-    return fake;
-  };
+  document.addEventListener('click', function (ev) {
+    var input = ev.target && ev.target.closest ? ev.target.closest('input[type="file"]') : null;
+    if (!input || typeof bridge.pickFile !== 'function') return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    bridge.pickFile(input.accept || '').then(function (selected) {
+      if (!selected) return;
+      var comma = selected.dataUrl.indexOf(',');
+      if (comma < 0) throw new Error('Invalid selected file');
+      var binary = atob(selected.dataUrl.slice(comma + 1));
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      var file = new File([bytes], selected.name, {type: selected.mimeType || 'application/octet-stream'});
+      var transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }).catch(function () {
+      bridge.toast('تعذر اختيار الملف.');
+    });
+  }, true);
 
-  // 2) حفظ ملفات التصدير (JSON / CSV) في مجلد Downloads/SmartFix
+  // Save generated JSON / CSV files through the native platform dialog.
   var origCreate = URL.createObjectURL;
   URL.createObjectURL = function (obj) {
     var u = origCreate.call(URL, obj);
@@ -2592,10 +2598,10 @@ document.addEventListener('DOMContentLoaded',init);
       fetch(a.href).then(function (r) { return r.blob(); }).then(function (b) {
         var fr = new FileReader();
         fr.onload = function () {
-          window.AndroidBridge.saveFile(name, b.type || 'application/octet-stream', String(fr.result));
+          bridge.saveFile(name, b.type || 'application/octet-stream', String(fr.result));
         };
         fr.readAsDataURL(b);
-      }).catch(function () { window.AndroidBridge.toast('تعذر حفظ الملف'); });
+      }).catch(function () { bridge.toast('تعذر حفظ الملف'); });
       return;
     }
     if (blob) {
@@ -2603,13 +2609,13 @@ document.addEventListener('DOMContentLoaded',init);
       var nm = a.getAttribute('download') || ('SmartFix-' + Date.now());
       var r2 = new FileReader();
       r2.onload = function () {
-        window.AndroidBridge.saveFile(nm, blob.type || 'application/octet-stream', String(r2.result));
+        bridge.saveFile(nm, blob.type || 'application/octet-stream', String(r2.result));
       };
       r2.readAsDataURL(blob);
     }
   }, true);
 
-  // 3) anchors created in memory (a.click()) never bubble to document — patch the prototype
+  // Anchors created in memory do not bubble to document, so handle their clicks too.
   var origClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     var name = this.getAttribute('download');
@@ -2618,7 +2624,7 @@ document.addEventListener('DOMContentLoaded',init);
       fetch(href).then(function (r) { return r.blob(); }).then(function (b) {
         var fr = new FileReader();
         fr.onload = function () {
-          window.AndroidBridge.saveFile(name, b.type || 'application/octet-stream', String(fr.result));
+          bridge.saveFile(name, b.type || 'application/octet-stream', String(fr.result));
         };
         fr.readAsDataURL(b);
       }).catch(function () { try { origClick.call(this); } catch (e) {} });
