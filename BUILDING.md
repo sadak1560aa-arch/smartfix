@@ -29,6 +29,13 @@ cargo tauri android build --debug --apk --target aarch64
 
 The APK is written under `src-tauri\gen\android\app\build\outputs\apk\`. Android release builds require the owner's private keystore. Never commit the keystore, passwords, or generated signing properties; the repository ignores these files.
 
+For a signed arm64 release, keep the owner keystore at `%USERPROFILE%\smartfix-release.jks` and run:
+
+```powershell
+.\scripts\build-android-release.ps1
+```
+
+The script prompts for the keystore alias and passwords through hidden terminal input, removes its temporary Gradle properties after the build, and verifies the APK signature when `apksigner` is available.
 ## Platform notes
 
 - Android minimum supported version: Android 10 (API 29).
