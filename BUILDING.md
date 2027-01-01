@@ -36,7 +36,6 @@ For a signed arm64 release, keep the owner keystore at `%USERPROFILE%\smartfix-r
 ```
 
 The script prompts for the keystore alias and passwords through hidden terminal input, removes its temporary Gradle properties after the build, and verifies the APK signature when `apksigner` is available.
-
 ## Platform notes
 
 - Android minimum supported version: Android 10 (API 29).
