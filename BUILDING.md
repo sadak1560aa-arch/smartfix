@@ -18,6 +18,14 @@ cargo tauri build --bundles nsis,msi
 
 Installers are written under `src-tauri\target\release\bundle\`. They are unsigned; a trusted code-signing certificate is required for a production Windows release.
 
+When a trusted certificate is available, sign the packages with:
+
+```powershell
+.\scripts\sign-windows-release.ps1 -PfxPath "C:\secure\SmartFix-CodeSigning.pfx"
+```
+
+The script prompts for the PFX password through hidden terminal input and never writes the password or private key to the repository. An installed certificate can instead be selected with `-CertificateThumbprint`.
+
 ## Android testing APK
 
 Initialize the generated Android project once, then build:
